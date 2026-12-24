@@ -179,6 +179,7 @@ nav .add{color:var(--ink)}nav .add i{width:54px;height:54px;border-radius:50%;ba
 .bit{position:fixed;top:-20px;width:14px;height:20px;z-index:70;pointer-events:none;animation:fall 1.7s ease-in forwards}
 @keyframes fall{to{transform:translate(var(--x),105vh) rotate(var(--r))}}
 .scroll{overflow-x:auto}
+.chk{color:inherit;font-weight:700;display:inline-flex;align-items:center;min-height:44px}.chk.btn{justify-content:center;text-align:center;text-decoration:none}
 </style>
 </head>
 <body>
@@ -249,6 +250,10 @@ const digits = s => String(s||"").replace(/\D/g,"");
 const luhn = s => { let t=0; [...s].reverse().forEach((c,i)=>{ let d=+c; if(i%2){d*=2;if(d>9)d-=9} t+=d; }); return t%10===0; };
 const dupOf = (serial,id) => { const s = String(serial||"").trim().toLowerCase(); return s ? state.items.filter(i=>i.id!==id&&String(i.serial||"").trim().toLowerCase()===s) : []; };
 
+const CHECK_URL = "https://www.devicecheck.ca/check-status-device-canada/";
+const isImei = s => /^\d{15}$/.test(String(s||"").replace(/[\s-]/g,""))&&luhn(digits(s));
+/* phones with two SIMs show two IMEIs: always take the top one */
+const imeisIn = codes => [...codes].sort((a,b)=>(a.boundingBox?.y||0)-(b.boundingBox?.y||0)).flatMap(c=>(String(c.rawValue).match(/\b\d{15}\b/g)||[]).filter(luhn));
 /* past flips of the same model: every word must match, and Pro/Max/Plus etc. must agree */
 const VAR = ["pro","max","plus","mini","ultra","fe","se","lite","air"];
 const words = s => String(s||"").toLowerCase().replace(/(\d+)\s*(gb|tb)/g,"$1$2").split(/[^a-z0-9+]+/).filter(Boolean);
@@ -423,7 +428,7 @@ function detail(id){
   const link = /^https?:\/\//i.test(it.link||"") ? it.link : "";
   openSheet(it.name||"Untitled",`<div class="stack2">${it.photos?.length?`<div class="shot">${it.photos.map(x=>`<img alt="Photo of ${esc(it.name)}" data-ph="${esc(x)}" data-k="full">`).join("")}</div>`:""}
   ${sold(it)?`<p class="big ${p>=0?"pos":"neg"}" style="font-size:44px">${money(p)}</p><p class="dim" style="margin-top:-8px">${p>=0?"profit":"loss"}${c?`, ${Math.round(p/c*100)}% on what you paid`:""}</p>`:""}
-  <div class="kv">${K.map(k=>`<div><span class="dim">${k[0]}</span><span>${esc(k[1])}</span></div>`).join("")}</div>${link?`<a href="${esc(link)}" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Open the original listing</a>`:""}
+  <div class="kv">${K.map(k=>`<div><span class="dim">${k[0]}</span><span>${esc(k[1])}</span></div>`).join("")}</div>${link?`<a href="${esc(link)}" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Open the original listing</a>`:""}${isImei(it.serial)?checkLink(it.serial,"btn"):""}
   <div class="row">${sold(it)?`<button class="btn p" data-act="receipt" data-id="${esc(id)}">Receipt</button>`:`<button class="btn t" data-act="sell" data-id="${esc(id)}">Mark sold</button><button class="btn" data-act="listing" data-id="${esc(id)}">Write listing</button>`}<button class="btn" data-act="edit" data-id="${esc(id)}">Edit</button><button class="btn" data-act="copyItem" data-id="${esc(id)}">Duplicate</button></div></div>`);
 }
 
@@ -458,10 +463,18 @@ function liveForm(){
   const v = s==="sold" ? num($("f-sellPrice").value)-c : a ? a-c : c;
   $("fpL").textContent = s==="sold"?"Profit"+each:a?"Profit at asking price"+each:n>1?"Cost of each":"Total cost, your break-even price"; $("fp").textContent = fmt(v,2); $("fp").className="num "+(s==="sold"||a?(v>=0?"pos":"neg"):"");
 }
+const checkLink = (n,cls="") => `<a class="chk ${cls}" href="${CHECK_URL}" target="_blank" rel="noopener" data-act="checkImei" data-n="${esc(digits(n))}">Copy IMEI and check if lost or stolen</a>`;
+/* copies before the new page opens; the older copy method finishes instantly, so it can't lose the race */
+function checkImei(n){
+  const t=document.createElement("textarea"), back=document.activeElement; let ok=false; t.value=n; t.readOnly=true; t.style.cssText="position:fixed;top:0;left:0;opacity:0"; $("sheet").append(t); t.select(); t.setSelectionRange(0,n.length);
+  try{ ok=document.execCommand("copy"); }catch(e){} t.remove(); back?.focus?.({preventScroll:true});
+  const done=()=>toast("IMEI copied. Paste it on the check page."), no=()=>toast("Couldn't copy. The IMEI is "+n);
+  if(ok) done(); else navigator.clipboard?.writeText(n).then(done,no)??no();
+}
 function imeiHint(){
   const e=$("imei"); if(!e) return; const v=$("f-serial").value.trim(), d=digits(v), dup=dupOf(v,draft?.id), out=[];
   if(dup.length) out.push(`<span class="neg"><b>Already in your ledger:</b> ${esc(dup[0].name)}, ${statusName(dup[0].status).toLowerCase()}</span>`);
-  if(d.length===15&&d===v.replace(/[\s-]/g,"")) out.push(luhn(d)?`<span class="dim">Number checks out.</span> <a href="https://www.devicecheck.ca/" target="_blank" rel="noopener" style="color:inherit;font-weight:700">See if it was reported lost or stolen</a>`:`<span class="neg">One digit looks wrong. Read it again.</span>`);
+  if(d.length===15&&d===v.replace(/[\s-]/g,"")) out.push(luhn(d)?`<span class="dim">Number checks out.</span> ${checkLink(d)}`:`<span class="neg">One digit looks wrong. Read it again.</span>`);
   e.innerHTML=out.join("<br>");
 }
 function submitItem(){
@@ -500,11 +513,14 @@ async function scan(){
   try{
     stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:{ideal:1280}}}); if(!live){ stream.getTracks().forEach(t=>t.stop()); return; }
     const v=$("cam"); v.srcObject=stream; await v.play(); v.scrollIntoView({block:"center"});
-    const bd = new BarcodeDetector(); let other="", tries=0;
+    const bd = new BarcodeDetector(); let other="", tries=0, best=[], since=0;
     while(live){
       const codes = await bd.detect(v).catch(()=>[]); let hit="";
-      for(const c of codes){ const m = c.rawValue.match(/\b\d{15}\b/g)?.find(luhn); if(m) hit=m; else if(c.rawValue.length>5&&!/^https?:/i.test(c.rawValue)) other=c.rawValue; }
-      if(!hit&&other&&++tries>12) hit=other;
+      for(const c of codes){ if(!imeisIn([c]).length&&c.rawValue.length>5&&!/^https?:|^\d{18,}$/i.test(c.rawValue)) other=c.rawValue; }
+      // hold for a moment so the top IMEI is found even if the second one is read first
+      const ims = imeisIn(codes); if(ims.length){ since ||= Date.now(); if(ims.length>=best.length) best=ims; }
+      if(since&&(best.length>1||Date.now()-since>900)) hit=best[0];
+      if(!hit&&!since&&other&&++tries>12) hit=other;
       if(hit&&live){ $("f-serial").value=hit; dirty=true; navigator.vibrate?.(60); stopScan(); imeiHint(); toast("Scanned "+hit); return; }
       await new Promise(r=>setTimeout(r,180));
     }
@@ -651,7 +667,7 @@ const ACT = {
   close:()=>closeSheet(), tab:d=>go(d.v), add:()=>form({},true), settings, hide:()=>{state.hide=!state.hide;save(false);render()}, month:d=>{selMonth=d.m;hero()},
   todo:d=>{ if(d.t==="settings") settings(); else { filter=d.t==="listed"?"listed":"all"; brandF="all"; query=""; sort="new"; if(d.t==="slow"){ filter="slow"; sort="old"; } if(d.t==="dup") sort="name"; go("stock"); } },
   brandSold:d=>{filter="sold";brandF=d.b;query="";go("stock")}, status:d=>{filter=d.v;limit=60;drawList()}, brand:d=>{brandF=d.v;limit=60;drawList()}, more:()=>{limit+=60;drawList()},
-  open:d=>detail(d.id), edit:d=>form(find(d.id),false), sell:d=>sellSheet(d.id), listing:d=>listing(d.id), receipt:d=>receipt(d.id),
+  open:d=>detail(d.id), edit:d=>form(find(d.id),false), sell:d=>sellSheet(d.id), listing:d=>listing(d.id), receipt:d=>receipt(d.id), checkImei:d=>checkImei(d.n),
   copyItem:d=>{ const {id,photos,serial,sellPrice,sellDate,buyer,example,...r}=find(d.id); form({...r,status:"stock",buyDate:today()},true); },
   clearEx:()=>{ state.items=state.items.filter(i=>!i.example); state.expenses=state.expenses.filter(i=>!i.example); state.examples=false; save(); render(); toast("Examples cleared. It's all yours."); },
   del:(d,b)=>arm(b,"Tap again to delete",()=>del(draft.id)), rmPhoto:d=>{draft.photos.splice(+d.i,1);dirty=true;drawPhotos()}, scan, stopScan:()=>stopScan(),
