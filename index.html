@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Flip Ledger</title>
-<meta name="claude:search" content="Flip Ledger is a phone app for people who buy used phones and gadgets and resell them. It records each buy and sale, shows profit by month on a price-sticker yellow header, tracks stock and expenses, checks a deal before you buy, scans IMEI barcodes and writes listings and receipts. Also known as a reseller tracker, flipping spreadsheet or inventory bookkeeping app.">
+<meta name="claude:search" content="Flip Ledger is a phone app for people who buy used phones and gadgets and resell them. It records each buy and sale, shows profit by month on a price-sticker yellow header, tracks stock and expenses, checks a deal before you buy, scans IMEI barcodes and writes listings and receipts, with light, dark and black modes and six colour themes. Also known as a reseller tracker, flipping spreadsheet or inventory bookkeeping app.">
 <meta name="theme-color" content="#FFCB1F">
 <!--pwa--><link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -17,11 +17,21 @@
 :root{color-scheme:light dark;
  --bg:light-dark(#ffffff,#141311);--card:light-dark(#ffffff,#1e1d1a);--soft:light-dark(#f4f2ec,#292722);
  --ink:light-dark(#171612,#f5f2e9);--ink2:light-dark(#5b574c,#b8b2a2);--line:light-dark(#dedad0,#3a372f);
- --tag:light-dark(#ffcb1f,#f2bd12);--on-tag:#171612;--on-tag2:#4c3d05;
- --btn:light-dark(#171612,#f2bd12);--on-btn:light-dark(#ffffff,#171612);
+ --tag:light-dark(#ffcb1f,#f2bd12);--on-tag:#171612;--on-tag2:light-dark(#4c3d05,#3b2f04);
+ --btn:light-dark(#171612,var(--tag));--on-btn:light-dark(#ffffff,var(--on-tag));
+ --hero:light-dark(var(--tag),color-mix(in oklab,var(--tag) 13%,var(--bg)));--on-hero:light-dark(var(--on-tag),var(--ink));--on-hero2:light-dark(var(--on-tag2),var(--ink2));--hbar:light-dark(var(--on-tag),var(--tag));
  --pos:light-dark(#0b7a43,#58cf93);--neg:light-dark(#c02a1b,#ff8b7b);--warnbg:light-dark(#fff1bd,#3a3012);
  --f:"Archivo","Helvetica Neue",Arial,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=light]{color-scheme:light}:root[data-mode=dark],:root[data-mode=black]{color-scheme:dark}
+[data-skin=sticker]{--tag:light-dark(#ffcb1f,#f2bd12);--on-tag:#171612;--on-tag2:light-dark(#4c3d05,#3b2f04)}
+[data-skin=ocean]{--tag:light-dark(#1557d6,#7fb0ff);--on-tag:light-dark(#fff,#0d1526);--on-tag2:light-dark(#dfe9ff,#1d2c4d)}
+[data-skin=mint]{--tag:light-dark(#8ee6bd,#5fd3a0);--on-tag:#10201a;--on-tag2:light-dark(#1d4836,#143526)}
+[data-skin=orange]{--tag:light-dark(#ff8a3d,#ff9a55);--on-tag:#1c120a;--on-tag2:light-dark(#4a2409,#4a2409)}
+[data-skin=grape]{--tag:light-dark(#6431c4,#bba1ff);--on-tag:light-dark(#fff,#1a1230);--on-tag2:light-dark(#e9dfff,#33255a)}
+[data-skin=mono]{--tag:light-dark(#171612,#f5f2e9);--on-tag:light-dark(#fff,#171612);--on-tag2:light-dark(#d8d4c8,#4a463c)}
+:root:not([data-skin=sticker]):not([data-skin=mono])[data-skin]{--soft:light-dark(color-mix(in oklab,var(--tag) 9%,#f5f5f5),color-mix(in oklab,var(--tag) 9%,#262626));--bg:light-dark(#fff,color-mix(in oklab,var(--tag) 4%,#131313));--card:light-dark(#fff,color-mix(in oklab,var(--tag) 6%,#1c1c1c));--line:light-dark(color-mix(in oklab,var(--tag) 14%,#dcdcdc),color-mix(in oklab,var(--tag) 14%,#363636))}
+:root[data-mode=black][data-mode=black][data-mode=black][data-mode=black]{--bg:#000;--card:#0c0c0c;--hero:#000}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--f);overflow-x:clip;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
@@ -36,10 +46,11 @@ h1,h2,h3,p{margin:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-#top{background:var(--tag);color:var(--on-tag);padding-top:env(safe-area-inset-top,0px)}
+#top{background:var(--hero);color:var(--on-hero);padding-top:env(safe-area-inset-top,0px)}
 #top .bar{display:flex;align-items:center;justify-content:space-between;height:56px}
 #top h1{font-size:19px;font-weight:850;font-stretch:112%;letter-spacing:-.02em}
-#top :focus-visible{outline-color:#171612}
+#top :focus-visible{outline-color:var(--on-hero)}
+#hero .big{color:var(--hbar)}
 .ib{width:44px;height:44px;display:inline-grid;place-items:center;border-radius:50%}
 svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
@@ -47,19 +58,19 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #hero{padding:10px 0 24px}
 #hero .lab{font-weight:600}
 #hero .big{font-size:clamp(52px,17vw,104px);margin:4px 0 8px}
-#hero .sub{color:var(--on-tag2);font-weight:550}
+#hero .sub{color:var(--on-hero2);font-weight:550}
 .goal{margin-top:14px}
-.goal i{display:block;height:12px;border-radius:6px;background:#17161226;overflow:hidden}
-.goal i b{display:block;height:100%;background:#171612;border-radius:6px}
+.goal i{display:block;height:12px;border-radius:6px;background:color-mix(in srgb,var(--hbar) 20%,transparent);overflow:hidden}
+.goal i b{display:block;height:100%;background:var(--hbar);border-radius:6px}
 .goal div{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:600;margin-bottom:6px}
 .goal button,.goalset{font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;font-size:15px}
 .bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:16px}
-.bars button{display:grid;grid-template-rows:18px 104px 22px;font-size:13px;font-weight:600;color:var(--on-tag)}
+.bars button{display:grid;grid-template-rows:18px 104px 22px;font-size:13px;font-weight:600;color:var(--on-hero)}
 .bars .t{position:relative;display:block}
-.bars .t u{position:absolute;left:0;right:0;background:#17161255;display:block}
-.bars [aria-pressed=true] .t u{background:#171612}
+.bars .t u{position:absolute;left:0;right:0;background:color-mix(in srgb,var(--hbar) 38%,transparent);display:block}
+.bars [aria-pressed=true] .t u{background:var(--hbar)}
 .bars [aria-pressed=true]{font-weight:850}
-.bars .z{position:absolute;left:-4px;right:-4px;height:2px;background:#171612}
+.bars .z{position:absolute;left:-4px;right:-4px;height:2px;background:var(--hbar)}
 
 section{padding-block:22px}
 section+section{border-top:1px solid var(--line)}
@@ -179,8 +190,21 @@ nav .add{color:var(--ink)}nav .add i{width:54px;height:54px;border-radius:50%;ba
 .bit{position:fixed;top:-20px;width:14px;height:20px;z-index:70;pointer-events:none;animation:fall 1.7s ease-in forwards}
 @keyframes fall{to{transform:translate(var(--x),105vh) rotate(var(--r))}}
 .scroll{overflow-x:auto}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--soft);border-radius:12px;padding:4px;gap:4px}
+.seg button{min-height:46px;border-radius:9px;font-weight:650;font-size:14px;line-height:1.15}.seg [aria-pressed=true]{background:var(--btn);color:var(--on-btn)}
+.skins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.skins button{color:var(--ink);font-weight:600;font-size:14px;border:2px solid var(--line);border-radius:12px;padding:6px 6px 8px;display:grid;gap:6px}
+.skins [aria-pressed=true]{border-color:var(--ink);font-weight:800}
+.skins i{height:46px;border-radius:7px;background:var(--tag);display:flex;align-items:flex-end;gap:4px;padding:8px}
+.skins i b{flex:1;background:var(--on-tag);border-radius:2px 2px 0 0;height:40%}.skins i b:nth-child(2){height:70%}.skins i b:nth-child(3){height:100%}
+.lrow{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:0;display:grid;gap:12px;position:relative}
+.lrow legend{font-weight:800;padding:0 6px;margin-left:-6px}.lrow .rm{position:absolute;right:2px;top:-6px;z-index:1}
+.lrow>label:first-of-type{padding-top:2px}.lrow .sm:empty{display:none}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:10px;align-items:end}
+.lc{display:flex;justify-content:space-between;gap:12px}.lc:has(b:empty){display:none}.lc b{text-align:right}
 .chk{color:inherit;font-weight:700;display:inline-flex;align-items:center;min-height:44px}.chk.btn{justify-content:center;text-align:center;text-decoration:none}
 </style>
+<script>try{const s=JSON.parse(localStorage.getItem("flipledger.v1")).set,d=document.documentElement.dataset;d.skin=s.skin||"sticker";if(s.mode&&s.mode!=="auto")d.mode=s.mode}catch(e){}</script>
 </head>
 <body>
 <div id="top"><div class="wrap">
@@ -201,7 +225,7 @@ nav .add{color:var(--ink)}nav .add i{width:54px;height:54px;border-radius:50%;ba
 const KEY = "flipledger.v1", IN_CLAUDE = !!window.claude || /claude/.test(location.hostname);
 const $ = id => document.getElementById(id);
 const DEF = {items:[],expenses:[],examples:false,hook:"",autoSync:false,lastSync:"",lastCount:0,lastBackup:"",hide:false,
-  set:{goal:0,biz:"",city:"",footer:"",slow:30,target:60}};
+  set:{goal:0,biz:"",city:"",footer:"",slow:30,target:60,mode:"auto",skin:"sticker"}};
 let state, tab = "home", filter = "stock", brandF = "all", query = "", sort = "new", limit = 60, selMonth = "", year = "", storageBroken = false;
 let deal = {name:"",ask:"",extra:"",sell:""};
 
@@ -309,11 +333,23 @@ async function photoUrl(id,kind){ const k = id+kind; if(urls[k]) return urls[k];
 async function shrink(file){
   const bmp = await createImageBitmap(file,{imageOrientation:"from-image"});
   const mk = (max,q) => { const k = Math.min(1,max/Math.max(bmp.width,bmp.height)), c = document.createElement("canvas"); c.width=Math.round(bmp.width*k); c.height=Math.round(bmp.height*k); c.getContext("2d").drawImage(bmp,0,0,c.width,c.height); return new Promise(r=>c.toBlob(r,"image/jpeg",q)); };
-  return {full:await mk(1280,.8),thumb:await mk(180,.75)};
+  const out={full:await mk(1280,.8),thumb:await mk(180,.75)}; bmp.close(); return out;
 }
 const fillPhotos = root => root.querySelectorAll("img[data-ph]").forEach(async im=>{ try{ const u = await photoUrl(im.dataset.ph,im.dataset.k||"thumb"); if(u) im.src=u; else im.remove(); }catch(e){ im.remove(); } });
 const toData = b => new Promise(r=>{ const f=new FileReader(); f.onload=()=>r(f.result); f.readAsDataURL(b); });
 const fromData = s => { const [h,b] = s.split(","); return new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))],{type:/:(.*?);/.exec(h)[1]}); };
+
+/* ---------- look ---------- */
+const MODES = [["auto","Match phone"],["light","Light"],["dark","Dark"],["black","Black"]];
+const SKINS = [["sticker","Sticker yellow"],["ocean","Ocean blue"],["mint","Mint"],["orange","Orange"],["grape","Grape"],["mono","Plain ink"]];
+function applyLook(){
+  const e=document.documentElement, S=state.set; S.mode&&S.mode!=="auto"?e.dataset.mode=S.mode:delete e.dataset.mode; e.dataset.skin=S.skin||"sticker";
+  const x=document.createElement("canvas").getContext("2d"); x.canvas.width=x.canvas.height=1; x.fillStyle=getComputedStyle($("top")).backgroundColor; x.fillRect(0,0,1,1);
+  document.querySelector("meta[name=theme-color]")?.setAttribute("content","#"+[...x.getImageData(0,0,1,1).data].slice(0,3).map(v=>v.toString(16).padStart(2,"0")).join(""));
+}
+const lookPicker = () => `<div class="seg" role="group" aria-label="Brightness">${MODES.map(([k,l])=>`<button type="button" data-act="mode" data-v="${k}" aria-pressed="${state.set.mode===k}">${l}</button>`).join("")}</div>
+  <div class="skins" role="group" aria-label="Colour">${SKINS.map(([k,l])=>`<button type="button" data-act="skin" data-v="${k}" data-skin="${k}" aria-pressed="${state.set.skin===k}"><i><b></b><b></b><b></b></i>${l}</button>`).join("")}</div>`;
+const setLook = (k,v) => { state.set[k]=v; save(false); applyLook(); $("look").innerHTML=lookPicker(); $("look").querySelector(`[data-act=${k}][data-v=${v}]`).focus(); };
 
 /* ---------- small ui ---------- */
 let toastT;
@@ -428,12 +464,12 @@ function detail(id){
   const link = /^https?:\/\//i.test(it.link||"") ? it.link : "";
   openSheet(it.name||"Untitled",`<div class="stack2">${it.photos?.length?`<div class="shot">${it.photos.map(x=>`<img alt="Photo of ${esc(it.name)}" data-ph="${esc(x)}" data-k="full">`).join("")}</div>`:""}
   ${sold(it)?`<p class="big ${p>=0?"pos":"neg"}" style="font-size:44px">${money(p)}</p><p class="dim" style="margin-top:-8px">${p>=0?"profit":"loss"}${c?`, ${Math.round(p/c*100)}% on what you paid`:""}</p>`:""}
-  <div class="kv">${K.map(k=>`<div><span class="dim">${k[0]}</span><span>${esc(k[1])}</span></div>`).join("")}</div>${link?`<a href="${esc(link)}" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Open the original listing</a>`:""}${isImei(it.serial)?checkLink(it.serial,"btn"):""}
+  <div class="kv">${K.map(k=>`<div><span class="dim">${k[0]}</span><span>${esc(k[1])}</span></div>`).join("")}</div>${link?`<a href="${esc(link)}" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Open the original listing</a>`:""}${isImei(it.serial)?checkLink(it.serial,"btn"):""}${it.lot&&state.items.filter(i=>i.lot===it.lot).length>1?`<button class="btn" data-act="lotSee" data-id="${esc(it.lot)}">See the whole lot</button>`:""}
   <div class="row">${sold(it)?`<button class="btn p" data-act="receipt" data-id="${esc(id)}">Receipt</button>`:`<button class="btn t" data-act="sell" data-id="${esc(id)}">Mark sold</button><button class="btn" data-act="listing" data-id="${esc(id)}">Write listing</button>`}<button class="btn" data-act="edit" data-id="${esc(id)}">Edit</button><button class="btn" data-act="copyItem" data-id="${esc(id)}">Duplicate</button></div></div>`);
 }
 
 /* ---------- add / edit ---------- */
-let draft = null;
+let draft = null, stopScan = () => {};
 const opts = (list,v) => list.map(([k,l])=>`<option value="${esc(k)}"${k===v?" selected":""}>${esc(l)}</option>`).join("");
 const inp = (id,label,v,attr="",hint="") => `<label for="${id}">${label}<input id="${id}" value="${esc(v)}" ${attr}>${hint?`<small>${hint}</small>`:""}</label>`;
 const MONEY = 'type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00"';
@@ -441,7 +477,7 @@ const canScan = () => !IN_CLAUDE && "BarcodeDetector" in window && navigator.med
 function form(it,isNew){
   const src = [...new Set(state.items.map(i=>i.source).filter(Boolean))].slice(0,30);
   const start = {id:isNew?null:it.id,photos:[...(it.photos||[])]};
-  openSheet(isNew?"Add an item":"Edit item",`<form id="itemForm" class="fg" autocomplete="off">
+  openSheet(isNew?"Add an item":"Edit item",`${isNew?`<button type="button" class="btn t" data-act="lot" style="margin-bottom:14px">Bought several together? Add a lot</button>`:""}<form id="itemForm" class="fg" autocomplete="off">
   ${inp("f-name","Item",it.name||"",'required placeholder="iPhone 13 128GB blue"')}
   <div class="g2">${inp("f-buyPrice","Paid",it.buyPrice??"",MONEY)}${inp("f-extraCost","Extra costs",it.extraCost??"",MONEY)}</div><p class="hint" style="margin-top:-8px">Extra costs means parts, screen, gas and fees for this item.</p>
   <label for="f-serial">IMEI / serial<div class="with"><input id="f-serial" value="${esc(it.serial||"")}" placeholder="Dial *#06# on the phone to see it">${canScan()?`<button type="button" class="btn" data-act="scan">Scan</button>`:""}</div></label><div id="imei" class="sm" style="margin-top:-8px" aria-live="polite"></div>
@@ -452,16 +488,16 @@ function form(it,isNew){
   <div class="g2">${inp("f-buyDate","Bought on",it.buyDate||today(),'type="date"')}${inp("f-category","Category",it.category||"",'list="cats" placeholder="Phone"')}</div>
   <datalist id="cats">${["Phone","Tablet","Laptop","Console","Watch","Parts","Other"].map(c=>`<option value="${c}">`).join("")}</datalist>
   ${inp("f-source","Bought from",it.source||"",'list="srcs" placeholder="Facebook Marketplace, Dave"')}<datalist id="srcs">${src.map(s=>`<option value="${esc(s)}">`).join("")}</datalist>
-  <details${it.link||it.brand?" open":""}><summary>More details</summary><div class="fg">${isNew?inp("f-qty","How many",1,'type="number" inputmode="numeric" min="1" max="50" step="1"',"Bought a lot? Enter the total you paid and it is split evenly into separate items. Asking and sold prices are for one."):""}${inp("f-brand","Brand",it.brand||"",'placeholder="Read from the name if left empty"')}${inp("f-link","Listing link",it.link||"",'type="url" placeholder="https://"')}</div></details>
+  <details${it.link||it.brand?" open":""}><summary>More details</summary><div class="fg">${inp("f-brand","Brand",it.brand||"",'placeholder="Read from the name if left empty"')}${inp("f-link","Listing link",it.link||"",'type="url" placeholder="https://"')}</div></details>
   <label for="f-notes">Notes<textarea id="f-notes" placeholder="Battery 86%, small crack on back">${esc(it.notes||"")}</textarea></label>
   <div class="row"><button class="btn p" type="submit">${isNew?"Add item":"Save changes"}</button>${isNew?"":`<button class="btn" type="button" data-act="del">Delete</button>`}</div></form>`,()=>{ draft=null; });
   draft = start; drawPhotos(); liveForm(); imeiHint();
 }
-function drawPhotos(){ const b=$("photos"); if(!b) return; b.innerHTML = draft.photos.map((p,i)=>`<div class="ph"><img alt="Photo ${i+1}" data-ph="${esc(p)}"><button type="button" data-act="rmPhoto" data-i="${i}" aria-label="Remove photo ${i+1}"><span>×</span></button></div>`).join("")+(draft.photos.length<5?`<label for="f-photo">Add photo<input id="f-photo" type="file" accept="image/*" multiple></label>`:""); fillPhotos(b); }
+function drawPhotos(){ const b=$("photos"); if(!b) return; b.innerHTML = draft.photos.map((p,i)=>`<div class="ph"><img alt="Photo ${i+1}" data-ph="${esc(p)}"><button type="button" data-act="rmPhoto" data-i="${i}" aria-label="Remove photo ${i+1}"><span>×</span></button></div>`).join("")+(`<label for="f-photo">Add photo<input id="f-photo" type="file" accept="image/*" multiple></label>`); fillPhotos(b); }
 function liveForm(){
-  const s = $("f-status").value, n = Math.max(1,Math.round(num($("f-qty")?.value))||1), each = n>1?" on each":"", c = (num($("f-buyPrice").value)+num($("f-extraCost").value))/n, a = num($("f-ask").value); $("soldBox").hidden = s!=="sold";
+  const s = $("f-status").value, c = num($("f-buyPrice").value)+num($("f-extraCost").value), a = num($("f-ask").value); $("soldBox").hidden = s!=="sold";
   const v = s==="sold" ? num($("f-sellPrice").value)-c : a ? a-c : c;
-  $("fpL").textContent = s==="sold"?"Profit"+each:a?"Profit at asking price"+each:n>1?"Cost of each":"Total cost, your break-even price"; $("fp").textContent = fmt(v,2); $("fp").className="num "+(s==="sold"||a?(v>=0?"pos":"neg"):"");
+  $("fpL").textContent = s==="sold"?"Profit":a?"Profit at asking price":"Total cost, your break-even price"; $("fp").textContent = fmt(v,2); $("fp").className="num "+(s==="sold"||a?(v>=0?"pos":"neg"):"");
 }
 const checkLink = (n,cls="") => `<a class="chk ${cls}" href="${CHECK_URL}" target="_blank" rel="noopener" data-act="checkImei" data-n="${esc(digits(n))}">Copy IMEI and check if lost or stolen</a>`;
 /* copies before the new page opens; the older copy method finishes instantly, so it can't lose the race */
@@ -485,13 +521,81 @@ function submitItem(){
    sellPrice:S?g("f-sellPrice"):"",sellDate:S?(g("f-sellDate")||today()):"",buyer:S?g("f-buyer"):"",brand:g("f-brand"),link:g("f-link"),notes:g("f-notes"),photos:draft.photos};
   if(!data.name){ toast("Give the item a name."); return; }
   if(old){ const gone=(old.photos||[]).filter(p=>!data.photos.includes(p)); Object.assign(old,data,{example:false}); if(save()) delPhotos(gone); }
-  else { const n = Math.max(1,Math.min(50,Math.round(num(g("f-qty"))||1))), split = v => { const c=Math.round(num(v)*100), b=Math.floor(c/n); return k=>has(v)?(b+(k<c-b*n?1:0))/100:""; }, a=split(data.buyPrice), b=split(data.extraCost);
-    for(let k=0;k<n;k++) state.items.unshift({...data,id:uid("it"),buyPrice:n>1?a(k):data.buyPrice,extraCost:n>1?b(k):data.extraCost,serial:k?"":data.serial,photos:k?[]:data.photos}); save(); }
+  else { state.items.unshift({...data,id:uid("it")}); save(); }
   closeSheet(true); render(); toast(old?"Changes saved.":"Added to your ledger."); if(S&&!old) confetti();
 }
 function del(id){
   const i = state.items.findIndex(x=>x.id===id); if(i<0) return; const it = state.items[i]; state.items.splice(i,1); save(); closeSheet(true); render();
   const t = setTimeout(()=>delPhotos(it.photos),9000); toast("Item deleted.","Undo",()=>{ clearTimeout(t); state.items.splice(i,0,it); save(); render(); });
+}
+
+/* ---------- lots: different phones bought together ---------- */
+const LOTKEY = KEY+".lot", newRow = () => ({name:"",serial:"",qty:1,ask:"",paid:""});
+let lot = null;
+const keepLot = () => { try{ localStorage.setItem(LOTKEY,JSON.stringify(lot)); }catch(e){} };
+const clearLot = () => { lot=null; try{ localStorage.removeItem(LOTKEY); }catch(e){} };
+const cents = v => Math.round(num(v)*100);
+/* share out a total to the cent: nothing lost, nothing invented */
+function share(total,w){
+  const W=w.reduce((a,b)=>a+b,0), n=w.length; if(!W) w=w.map(()=>1);
+  const raw=w.map(x=>total*x/(W||n)), out=raw.map(Math.floor); let left=total-out.reduce((a,b)=>a+b,0);
+  raw.map((x,i)=>[x-out[i],i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).slice(0,left).forEach(([,i])=>out[i]++); return out;
+}
+/* one entry per phone, with its part of the price and the extra costs */
+function splitLot(L){
+  const units=L.rows.flatMap((r,i)=>r.name.trim()?[...Array(Math.max(1,Math.round(num(r.qty))||1))].map((_,k)=>({i,k,r})):[]);
+  const w=units.map(u=>L.split==="value"?cents(u.r.ask):L.split==="typed"?cents(u.r.paid):1), typed=w.reduce((a,b)=>a+b,0);
+  const total=L.split==="typed"&&!has(L.total)?typed:cents(L.total), buy=L.split==="typed"?w:share(total,w), ext=share(cents(L.extra),L.split==="typed"&&!typed?w.map(()=>1):w);
+  return {units:units.map((u,j)=>({...u,buy:buy[j],ext:ext[j]})),total,left:L.split==="typed"?total-typed:0,missing:L.split==="value"?L.rows.find(r=>r.name.trim()&&!num(r.ask)):null};
+}
+function lotForm(){
+  const g=i=>$(i)?.value||"", carry=$("itemForm")&&{source:g("f-source"),date:g("f-buyDate"),total:g("f-buyPrice"),extra:g("f-extraCost"),row:{...newRow(),name:g("f-name"),serial:g("f-serial"),ask:g("f-ask")}};
+  let old=null; try{ old=JSON.parse(localStorage.getItem(LOTKEY)); }catch(e){}
+  const resume=old&&Array.isArray(old.rows)&&old.rows.some(r=>r.name||r.serial);
+  lot = resume?old:{source:carry?.source||"",date:carry?.date||today(),total:carry?.total||"",extra:carry?.extra||"",split:"even",rows:[carry?.row||newRow(),newRow()]};
+  openSheet("Add a lot",`<form id="lotForm" class="fg" autocomplete="off">${resume?`<div class="note" style="margin:0"><span>Picked up where you left off.</span><button type="button" data-act="lotReset">Start over</button></div>`:""}
+  <div class="g2">${inp("t-total","Paid for the lot",lot.total,MONEY)}${inp("t-extra","Extra costs",lot.extra,MONEY)}</div>
+  <div class="g2">${inp("t-source","Bought from",lot.source,'placeholder="Facebook Marketplace"')}${inp("t-date","Bought on",lot.date,'type="date" required')}</div>
+  <label for="t-split">Split the cost<select id="t-split">${opts([["even","Evenly, same for each phone"],["value","By what each could sell for"],["typed","I'll type what each one cost"]],lot.split)}</select><small id="t-hint"></small></label>
+  <div id="lotRows" class="fg"></div><button type="button" class="btn" data-act="lotAdd">Add another phone</button>
+  <div class="calc" id="lotSum" aria-live="polite"></div><button class="btn p" id="lotSave">Add to stock</button></form>`,()=>{ stopScan(); });
+  drawLot();
+}
+function drawLot(){
+  stopScan();
+  $("lotRows").innerHTML=lot.rows.map((r,i)=>`<fieldset class="lrow" id="r${i}"><legend>Phone ${i+1}</legend><button type="button" class="ib rm" data-act="lotRm" data-i="${i}" aria-label="Remove phone ${i+1}">${I('<path d="M6 6l12 12M18 6 6 18"/>')}</button>
+  ${inp("n"+i,"Model",r.name,`data-k="name" data-i="${i}" placeholder="Samsung S21 128GB"`)}
+  <label for="m${i}">IMEI / serial<div class="with"><input id="m${i}" data-k="serial" data-i="${i}" value="${esc(r.serial)}" placeholder="Optional">${canScan()?`<button type="button" class="btn" data-act="scan" data-for="m${i}" data-after="h${i}">Scan</button>`:""}</div></label><div class="sm" id="h${i}" aria-live="polite"></div>
+  <div class="g3">${lot.split==="typed"?inp("p"+i,"Paid each",r.paid,`data-k="paid" data-i="${i}" ${MONEY}`):""}${inp("a"+i,"Could sell for",r.ask,`data-k="ask" data-i="${i}" ${MONEY}`)}${inp("c"+i,"How many",r.qty,`data-k="qty" data-i="${i}" type="number" inputmode="numeric" min="1" step="1"`)}</div>
+  <div class="lc"><span id="cl${i}"></span><b class="num" id="cv${i}"></b></div></fieldset>`).join("");
+  liveLot();
+}
+function liveLot(){
+  const S=splitLot(lot);
+  $("t-hint").textContent={even:"Good when the phones are worth about the same.",value:"Fairer for mixed phones: the better ones carry more of the cost.",typed:"They need to add up to what you paid for the lot."}[lot.split];
+  lot.rows.forEach((r,i)=>{ const u=S.units.filter(x=>x.i===i), c=u.map(x=>(x.buy+x.ext)/100), many=u.length>1; $("cl"+i).textContent=u.length?(many?"Costs you, each":"Costs you"):""; 
+    $("cv"+i).textContent=!u.length?"":lot.split==="value"&&!num(r.ask)?"needs a selling price":(many&&c[0]!==c.at(-1)?"about ":"")+fmt(c[0],2)+(num(r.ask)?`, ${num(r.ask)>=c[0]?"makes":"loses"} ${fmt(Math.abs(num(r.ask)-c[0]),0)}`:"");
+    const v=r.serial.trim(), d=digits(v), dup=dupOf(v,null)[0], twin=v&&lot.rows.findIndex((x,j)=>j!==i&&x.serial.trim().toLowerCase()===v.toLowerCase()), plain=d.length===15&&d===v.replace(/[\s-]/g,"");
+    $("h"+i).innerHTML=dup?`<span class="neg">Already in your ledger: ${esc(dup.name)}</span>`:v&&twin>=0?`<span class="neg">Same number as phone ${twin+1}</span>`:plain&&!luhn(d)?`<span class="neg">One digit looks wrong. Read it again.</span>`:plain?checkLink(d):""; });
+  const n=S.units.length, ask=sumBy(S.units,u=>num(u.r.ask)), all=(S.total+cents(lot.extra))/100;
+  $("lotSum").innerHTML=`<div><span>${pl(n,"phone")}, total cost</span><b class="num">${fmt(all,2)}</b></div>${ask?`<div><span>If they sell at those prices</span><b class="num ${ask>=all?"pos":"neg"}">${fmt(ask-all,2)}</b></div>`:""}${S.left?`<div class="neg"><b>${S.left>0?"Still to share out":"Over the lot price by"}</b><b class="num">${fmt(Math.abs(S.left)/100,2)}</b></div>`:""}`;
+  $("lotSave").textContent=n?`Add ${pl(n,"phone")} to stock`:"Add to stock";
+}
+function saveLot(){
+  const S=splitLot(lot), blank=lot.rows.findIndex(r=>!r.name.trim()&&(r.serial.trim()||num(r.ask)||num(r.paid)));
+  if(blank>=0){ toast(`Phone ${blank+1} needs a model name.`); $("n"+blank).focus(); return; }
+  if(!S.units.length){ toast("Type at least one phone model."); $("n0").focus(); return; }
+  if(!S.total){ toast("Enter what you paid for the lot."); $("t-total").focus(); return; }
+  if(S.missing){ const i=lot.rows.indexOf(S.missing); toast(`Phone ${i+1} needs a selling price to split by value.`); $("a"+i).focus(); return; }
+  if(S.left){ toast(S.left>0?`${fmt(S.left/100,2)} still isn't shared out.`:`The phones add up to ${fmt(-S.left/100,2)} more than you paid.`); return; }
+  const id=uid("lot"); state.items.unshift(...S.units.map(u=>({id:uid("it"),lot:id,name:u.r.name.trim(),category:/ipad|\btab\b|tablet/i.test(u.r.name)?"Tablet":/macbook|laptop|chromebook/i.test(u.r.name)?"Laptop":/watch/i.test(u.r.name)?"Watch":/switch|playstation|ps[45]|xbox/i.test(u.r.name)?"Console":"Phone",serial:u.k?"":u.r.serial.trim(),source:lot.source.trim(),buyDate:lot.date||today(),buyPrice:u.buy/100,extraCost:u.ext?u.ext/100:"",status:"stock",ask:u.r.ask,sellPrice:"",sellDate:"",buyer:"",brand:"",link:"",notes:"",photos:[]})));
+  if(!save()) return; clearLot(); closeSheet(true); filter="stock"; brandF="all"; query=""; go("stock"); toast(`${pl(S.units.length,"phone")} added.`,"See the lot",()=>lotView(id));
+}
+function lotView(id){
+  const L=state.items.filter(i=>i.lot===id); if(!L.length) return; const c=sumBy(L,cost), S=L.filter(sold), back=sumBy(S,i=>num(i.sellPrice)), d=back-c;
+  openSheet("Lot of "+pl(L.length,"phone"),`<div class="stack2"><p class="big ${d>=0?"pos":""}" style="font-size:44px">${money(Math.abs(d))}</p><p class="dim" style="margin-top:-8px">${d>=0?"ahead on this lot so far":"still to make back"}</p><div class="hb"><i><b style="width:${c&&!state.hide?Math.min(100,back/c*100):0}%"></b></i></div>
+  <div class="kv"><div><span class="dim">Bought</span><span>${esc(nice(L[0].buyDate)+(L[0].source?" from "+L[0].source:""))}</span></div><div><span class="dim">Total cost</span><span>${money(c)}</span></div><div><span class="dim">Sold so far</span><span>${S.length} of ${L.length}, ${money(back)}</span></div></div>
+  <div>${L.map(i=>`<button class="rec" data-act="open" data-id="${esc(i.id)}"><span>${esc(i.name)}<br><span class="sm dim">${statusName(i.status)}, cost ${money(cost(i))}</span></span><b class="num ${sold(i)?(profit(i)>=0?"pos":"neg"):""}">${sold(i)?money(profit(i)):""}</b></button>`).join("")}</div></div>`);
 }
 
 /* quick sale */
@@ -505,11 +609,12 @@ function sellSheet(id){
 function liveSell(){ const it=find($("sellForm").dataset.id), v=num($("s-price").value)-cost(it); $("sp").textContent=has($("s-price").value)?fmt(v,2):"–"; $("sp").className="num big "+(v>=0?"pos":"neg"); }
 
 /* barcode */
-async function scan(){
+async function scan(d){
+  stopScan(); const target = $(d.for||"f-serial"), prev = onClose;
   const ex = document.createElement("div"); ex.className="calc"; ex.innerHTML=`<video id="cam" playsinline muted></video><p class="sm">Point at the barcode on the box or the *#06# screen.</p><button type="button" class="btn" data-act="stopScan">Stop</button>`;
-  if($("cam")) return; $("imei").after(ex);
+  $(d.after||"imei").after(ex);
   let stream, live=true; stopScan = () => { live=false; stream?.getTracks().forEach(t=>t.stop()); ex.remove(); };
-  onClose = () => { stopScan(); draft=null; };
+  onClose = () => { stopScan(); prev?.(); };
   try{
     stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:{ideal:1280}}}); if(!live){ stream.getTracks().forEach(t=>t.stop()); return; }
     const v=$("cam"); v.srcObject=stream; await v.play(); v.scrollIntoView({block:"center"});
@@ -521,12 +626,11 @@ async function scan(){
       const ims = imeisIn(codes); if(ims.length){ since ||= Date.now(); if(ims.length>=best.length) best=ims; }
       if(since&&(best.length>1||Date.now()-since>900)) hit=best[0];
       if(!hit&&!since&&other&&++tries>12) hit=other;
-      if(hit&&live){ $("f-serial").value=hit; dirty=true; navigator.vibrate?.(60); stopScan(); imeiHint(); toast("Scanned "+hit); return; }
+      if(hit&&live){ target.value=hit; navigator.vibrate?.(60); stopScan(); target.dispatchEvent(new Event("input",{bubbles:true})); toast("Scanned "+hit); return; }
       await new Promise(r=>setTimeout(r,180));
     }
   }catch(e){ stopScan(); toast("Couldn't open the camera. Allow it for this site in your browser settings."); }
 }
-let stopScan = () => {};
 
 /* ---------- listing writer ---------- */
 const COND = [["","Choose"],["Like new","Like new"],["Great condition","Great"],["Good condition","Good"],["Fair condition","Fair"],["For parts or repair","For parts"]];
@@ -624,7 +728,7 @@ async function restore(file){
   state.items=state.items.filter(i=>!i.example).concat(add); state.expenses=state.expenses.filter(x=>!x.example).concat(addE); state.examples=false;
   if(p&&!Array.isArray(p)){ if(p.hook&&!state.hook){ state.hook=p.hook; state.autoSync=!!p.autoSync; } if(p.set) for(const k in p.set) if(!has(state.set[k])||state.set[k]===DEF.set[k]) state.set[k]=p.set[k]; }
   for(const id in photos) try{ await putPhoto(id,{full:fromData(photos[id].full),thumb:fromData(photos[id].thumb)}); }catch(e){}
-  if(save()){ closeSheet(true); render(); toast(add.length||addE.length?`Restored ${pl(add.length,"item")}${addE.length?" and "+pl(addE.length,"expense"):""}.`:"Everything in that file was already here."); }
+  applyLook(); if(save()){ closeSheet(true); render(); toast(add.length||addE.length?`Restored ${pl(add.length,"item")}${addE.length?" and "+pl(addE.length,"expense"):""}.`:"Everything in that file was already here."); }
 }
 function yearReport(){
   const t=byMonth(year), un=state.items.filter(i=>!sold(i)&&!i.example), S=t.items.filter(i=>!i.example), E=t.exps.filter(x=>!x.example), sales=sumBy(S,i=>num(i.sellPrice)), c=sumBy(S,cost), e=sumBy(E,x=>num(x.amount)), c2=n=>n.toFixed(2);
@@ -649,7 +753,7 @@ async function push(silent){
 /* ---------- settings ---------- */
 function settings(){
   const s=state.set;
-  openSheet("Settings and backup",`<div class="stack2"><div class="fg"><h3>Backup</h3><p class="dim" id="bkLine">${state.lastBackup?"Last backup "+nice(state.lastBackup)+".":"No backup yet."} It holds every item, expense and photo.</p><div class="row">${!IN_CLAUDE&&navigator.canShare?`<button class="btn p" data-act="backupShare">Send backup to myself</button>`:""}<button class="btn" data-act="backup">Save backup file</button></div>
+  openSheet("Settings and backup",`<div class="stack2"><div class="fg"><h3>Look</h3><div id="look" class="fg">${lookPicker()}</div></div><div class="fg"><h3>Backup</h3><p class="dim" id="bkLine">${state.lastBackup?"Last backup "+nice(state.lastBackup)+".":"No backup yet."} It holds every item, expense and photo.</p><div class="row">${!IN_CLAUDE&&navigator.canShare?`<button class="btn p" data-act="backupShare">Send backup to myself</button>`:""}<button class="btn" data-act="backup">Save backup file</button></div>
   <label for="restore">Restore a backup<input id="restore" type="file" accept=".json,.txt,.csv,application/json,text/plain,text/csv"><small>Also takes the Flips tab of your Google Sheet, downloaded as CSV. Nothing you have now is removed.</small></label><button class="btn" data-act="csv">Download everything as a spreadsheet</button></div>
   <details open><summary>Your shop</summary><div class="fg">${inp("p-goal","Monthly profit goal",s.goal||"",MONEY)}${inp("p-slow","Call an item slow after (days)",s.slow,'type="number" inputmode="numeric" min="1"')}${inp("p-city","Pickup town, for listings",s.city)}${inp("p-biz","Name on receipts",s.biz)}<label for="p-footer">Terms on receipts<textarea id="p-footer" placeholder="Tested and working at time of sale">${esc(s.footer)}</textarea></label></div></details>
   <details><summary>Google Sheets sync</summary><div class="fg">${IN_CLAUDE?`<p class="dim">Automatic sync works in the app on your phone, not in this preview.</p>`:`${inp("p-hook","Web app link",state.hook,'type="url" placeholder="https://script.google.com/macros/s/.../exec"')}<label class="ck" for="p-auto"><input type="checkbox" id="p-auto"${state.autoSync?" checked":""}>Sync after every change</label><button class="btn" data-act="sync">Sync now</button><p class="sm dim" id="syncLine">${state.lastSync?"Last sync "+esc(state.lastSync)+".":"Not synced yet."}</p>`}<button class="btn" data-act="tsv">Copy rows to paste into a Sheet</button><textarea id="tsv" hidden readonly aria-label="Rows to copy"></textarea></div></details>
@@ -667,8 +771,10 @@ const ACT = {
   close:()=>closeSheet(), tab:d=>go(d.v), add:()=>form({},true), settings, hide:()=>{state.hide=!state.hide;save(false);render()}, month:d=>{selMonth=d.m;hero()},
   todo:d=>{ if(d.t==="settings") settings(); else { filter=d.t==="listed"?"listed":"all"; brandF="all"; query=""; sort="new"; if(d.t==="slow"){ filter="slow"; sort="old"; } if(d.t==="dup") sort="name"; go("stock"); } },
   brandSold:d=>{filter="sold";brandF=d.b;query="";go("stock")}, status:d=>{filter=d.v;limit=60;drawList()}, brand:d=>{brandF=d.v;limit=60;drawList()}, more:()=>{limit+=60;drawList()},
-  open:d=>detail(d.id), edit:d=>form(find(d.id),false), sell:d=>sellSheet(d.id), listing:d=>listing(d.id), receipt:d=>receipt(d.id), checkImei:d=>checkImei(d.n),
-  copyItem:d=>{ const {id,photos,serial,sellPrice,sellDate,buyer,example,...r}=find(d.id); form({...r,status:"stock",buyDate:today()},true); },
+  open:d=>detail(d.id), edit:d=>form(find(d.id),false), sell:d=>sellSheet(d.id), listing:d=>listing(d.id), receipt:d=>receipt(d.id), checkImei:d=>checkImei(d.n), mode:d=>setLook("mode",d.v), skin:d=>setLook("skin",d.v),
+  lot:()=>lotForm(), lotSee:d=>lotView(d.id), lotAdd:()=>{ lot.rows.push(newRow()); drawLot(); keepLot(); $("n"+(lot.rows.length-1)).focus(); }, lotRm:d=>{ lot.rows.splice(+d.i,1); if(!lot.rows.length) lot.rows.push(newRow()); drawLot(); keepLot(); },
+  lotReset:(d,b)=>arm(b,"Tap again to start over",()=>{ clearLot(); lotForm(); }),
+  copyItem:d=>{ const {id,lot,photos,serial,sellPrice,sellDate,buyer,example,...r}=find(d.id); form({...r,status:"stock",buyDate:today()},true); },
   clearEx:()=>{ state.items=state.items.filter(i=>!i.example); state.expenses=state.expenses.filter(i=>!i.example); state.examples=false; save(); render(); toast("Examples cleared. It's all yours."); },
   del:(d,b)=>arm(b,"Tap again to delete",()=>del(draft.id)), rmPhoto:d=>{draft.photos.splice(+d.i,1);dirty=true;drawPhotos()}, scan, stopScan:()=>stopScan(),
   copyList:()=>copy($("l-out").value,"Listing copied."), shareList:async()=>{ const it=find($("listForm").dataset.id), files=await photoFiles(it), s={text:$("l-out").value}; if(files.length&&navigator.canShare?.({files})) s.files=files; try{ await navigator.share(s); }catch(e){} },
@@ -682,28 +788,30 @@ const ACT = {
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-act]"); if(b) ACT[b.dataset.act](b.dataset,b); else if(e.target===$("scrim")) closeSheet(); });
 document.addEventListener("keydown",e=>{ if($("scrim").hidden) return; if(e.key==="Escape") closeSheet(); if(e.key==="Tab"){ const f=[...$("sheet").querySelectorAll("button,input,select,textarea,a[href],summary")].filter(x=>x.offsetParent); const a=f[0], z=f.at(-1); if(e.shiftKey&&(document.activeElement===a||document.activeElement===$("sheet"))){e.preventDefault();z.focus()} else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()} } });
 document.addEventListener("submit",e=>{ e.preventDefault(); const id=e.target.id;
-  if(id==="itemForm") submitItem();
+  if(id==="itemForm") submitItem(); if(id==="lotForm") saveLot();
   if(id==="sellForm"){ const it=find(e.target.dataset.id), d=$("s-date").value; if(it.buyDate&&d<it.buyDate){ toast("The sold date is before the bought date."); return; } Object.assign(it,{status:"sold",sellPrice:$("s-price").value,sellDate:d,buyer:$("s-buyer").value.trim(),example:false}); save(); closeSheet(true); render(); const p=profit(it); if(p>0) confetti(); toast(p>0?`Sold. You made ${money(p)}.`:p<0?`Sold at a ${money(-p)} loss.`:"Sold at break-even.","Receipt",()=>receipt(it.id)); }
   if(id==="listForm"){ const it=find(e.target.dataset.id); it.ask=$("l-ask").value; it.list={cond:$("l-cond").value,bat:$("l-bat").value,inc:$("l-inc").value,flaw:$("l-flaw").value,unl:$("l-unl").checked}; it.status="listed"; save(); closeSheet(true); render(); toast("Marked as listed."); }
   if(id==="expForm"){ const x=state.expenses.find(x=>x.id===e.target.dataset.id), d={date:$("e-date").value,category:$("e-cat").value,amount:$("e-amt").value,note:$("e-note").value.trim(),example:false}; x?Object.assign(x,d):state.expenses.unshift({id:uid("ex"),...d}); save(); closeSheet(true); render(); toast("Expense saved."); }
 });
 document.addEventListener("input",e=>{ const t=e.target, id=t.id;
   if(id==="q"){ query=t.value; limit=60; drawList(); }
+  if(t.closest("#lotForm")){ if(t.dataset.k) lot.rows[+t.dataset.i][t.dataset.k]=t.value; else if(id!=="t-split") lot[id.slice(2)]=t.value; keepLot(); if(id!=="t-split") liveLot(); }
   if(t.closest("#itemForm")){ dirty=true; liveForm(); if(id==="f-serial") imeiHint(); }
   if(t.closest("#expForm")) dirty=true; if(t.closest("#sellForm")){ dirty=true; liveSell(); }
   if(t.closest("#listForm")){ dirty=true; if(id!=="l-out") makeList(); }
   if(/^d-/.test(id)){ if(id==="d-target"){ state.set.target=num(t.value); save(false); } else deal[id.slice(2)]=t.value; liveDeal(); }
 });
 document.addEventListener("change",async e=>{ const t=e.target, id=t.id;
+  if(id==="t-split"){ lot.split=t.value; keepLot(); drawLot(); }
   if(id==="sort"){ sort=t.value; drawList(); } if(id==="year"){ year=t.value; render(); }
   if(id==="p-hook"){ state.hook=t.value.trim(); save(false); } if(id==="p-auto"){ state.autoSync=t.checked; save(); }
   else if(/^p-(goal|slow|city|biz|footer)$/.test(id)){ const k=id.slice(2); state.set[k]=k==="goal"?num(t.value):k==="slow"?Math.max(1,num(t.value)||30):t.value.trim(); save(false); render(); }
   if(id==="restore"&&t.files[0]){ try{ await restore(t.files[0]); }catch(err){ toast("That file couldn't be read."); } t.value=""; }
-  if(id==="f-photo"){ const fs=[...t.files].slice(0,5-draft.photos.length), d=draft; for(const f of fs) try{ const p=uid("ph"); await putPhoto(p,await shrink(f)); d.photos.push(p); dirty=true; }catch(err){ toast("That photo couldn't be saved."); } if(draft===d) drawPhotos(); }
+  if(id==="f-photo"){ const fs=[...t.files].slice(0), d=draft; for(const f of fs) try{ const p=uid("ph"); await putPhoto(p,await shrink(f)); d.photos.push(p); dirty=true; }catch(err){ toast("That photo couldn't be saved."); } if(draft===d) drawPhotos(); }
 });
-addEventListener("storage",e=>{ if(e.key===KEY&&$("scrim").hidden){ load(); render(); } });
+addEventListener("storage",e=>{ if(e.key===KEY&&$("scrim").hidden){ load(); applyLook(); render(); } });
 
-load(); if(!state.items.length) filter="all"; render();
+load(); applyLook(); matchMedia("(prefers-color-scheme:dark)").addEventListener("change",applyLook); if(!state.items.length) filter="all"; render();
 /* opened from a home-screen shortcut, or by sharing a Marketplace post to the app */
 const q=new URLSearchParams(location.search);
 if(q.has("go")||q.has("url")||q.has("text")||q.has("title")){
